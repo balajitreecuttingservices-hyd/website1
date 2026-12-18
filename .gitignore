@@ -1,0 +1,26 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build & cache
+/.next/
+/out/
+/build
+
+# Local env files
+.env*.local
+.env
+
+# OS & logs
+.DS_Store
+*.log
+npm-debug.log*
+
+# Raw uncropped client archive & duplicate logo source files (runtime assets live in public/)
+/Pics/
+/Balaji_Logo_Files/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
