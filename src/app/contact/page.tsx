@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeaderBanner } from "@/components/PageHeaderBanner";
 import { EnquirySection } from "@/components/home/EnquirySection";
 
 export const metadata: Metadata = {
@@ -17,21 +18,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
   return (
     <div className="pt-20">
-      <section className="bg-[#14251B] py-16 text-white lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D9A441]">
-            Get in Touch
-          </span>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold leading-tight text-white sm:text-5xl">
-            Contact Balaji Tree Cutting Services
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#F5F3EC]/85 sm:text-lg">
-            Serving residential and commercial properties across all Hyderabad.
-            Call +91 77023 41219, message us on WhatsApp, or fill out the
-            enquiry form below.
-          </p>
-        </div>
-      </section>
+      <PageHeaderBanner
+        eyebrow="Get in Touch"
+        title="Contact Balaji Tree Cutting Services"
+        description="Serving residential and commercial properties across all Hyderabad. Call +91 77023 41219, message us on WhatsApp, or fill out the enquiry form below."
+      />
 
       <EnquirySection defaultService={defaultService} />
     </div>

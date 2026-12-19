@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, MessageCircle, Phone } from "lucide-react";
+import { PageHeaderBanner } from "@/components/PageHeaderBanner";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
 import { BUSINESS_INFO } from "@/data/business";
@@ -22,22 +23,11 @@ const APPROACH_PILLARS = [
 export default function AboutPage() {
   return (
     <div className="pt-20">
-      {/* Page Header */}
-      <section className="bg-[#14251B] py-16 text-white lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D9A441]">
-            About Balaji Tree Cutting Services
-          </span>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold leading-tight text-white sm:text-5xl">
-            Dependable Tree Cutting &amp; Removal Specialists Serving Hyderabad
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#F5F3EC]/85 sm:text-lg">
-            We help residential homeowners, apartment associations, builders,
-            and commercial property managers handle tree cutting, pruning,
-            removal, and replantation safely across Hyderabad.
-          </p>
-        </div>
-      </section>
+      <PageHeaderBanner
+        eyebrow="About Balaji Tree Cutting Services"
+        title="Dependable Tree Cutting & Removal Specialists Serving Hyderabad"
+        description="We help residential homeowners, apartment associations, builders, and commercial property managers handle tree cutting, pruning, removal, and replantation safely across Hyderabad."
+      />
 
       {/* Split Story */}
       <section className="bg-[#F5F3EC] py-16 lg:py-24">

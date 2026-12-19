@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
+import { PageHeaderBanner } from "@/components/PageHeaderBanner";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 import { SolutionsSection } from "@/components/home/SolutionsSection";
 import { BUSINESS_INFO, CONFIRMED_SERVICES } from "@/data/business";
@@ -15,22 +16,11 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <div className="pt-20">
-      {/* Page Header */}
-      <section className="bg-[#14251B] py-16 text-white lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D9A441]">
-            Our Services • All Hyderabad
-          </span>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold leading-tight text-white sm:text-5xl">
-            Professional Tree Cutting, Removal &amp; Care Services in Hyderabad
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#F5F3EC]/85 sm:text-lg">
-            From tight-space residential pruning and dangerous tree dismantling
-            to large commercial land clearing, termite protection, and tree
-            replantation.
-          </p>
-        </div>
-      </section>
+      <PageHeaderBanner
+        eyebrow="Our Services • All Hyderabad"
+        title="Professional Tree Cutting, Removal & Care Services in Hyderabad"
+        description="From tight-space residential pruning and dangerous tree dismantling to large commercial land clearing, termite protection, and tree replantation."
+      />
 
       {/* Detailed Service Breakdown */}
       <section className="bg-[#F5F3EC] py-16 lg:py-24">
