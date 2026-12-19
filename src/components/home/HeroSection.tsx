@@ -102,7 +102,7 @@ export function HeroSection() {
       </div>
 
       {/* Hero Foreground Content */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-8 pb-24 sm:px-6 sm:py-16 lg:py-24">
         <div className="max-w-3xl">
           <h1 className="font-serif text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
             <span className="block">We Remove Trees With Care.</span>
