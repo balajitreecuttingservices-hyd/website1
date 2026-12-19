@@ -83,6 +83,19 @@ export function EnquirySection({ defaultService = "" }: EnquirySectionProps) {
     if (Object.keys(validationErrors).length > 0) return;
 
     setSubmitting(true);
+    // Pre-build WhatsApp URL synchronously so mobile browsers don't block redirect after async fetch
+    const fallbackWhatsappUrl = BUSINESS_INFO.whatsappPrefillHref(
+      [
+        "Hello Balaji Tree Cutting Services,",
+        `Name: ${form.fullName.trim()}`,
+        `Mobile: ${form.mobileNumber.trim()}`,
+        `Service Required: ${form.serviceRequired.trim()}`,
+        `Location in Hyderabad: ${form.location.trim()}`,
+        `Requirement: ${form.description.trim()}`,
+      ].join("\n")
+    );
+    const popupWindow = window.open("about:blank", "_blank");
+
     try {
       const response = await fetch("/api/enquiry", {
         method: "POST",
@@ -91,20 +104,25 @@ export function EnquirySection({ defaultService = "" }: EnquirySectionProps) {
       });
       const data = await response.json();
       if (!response.ok) {
+        popupWindow?.close();
         setServerError(
           data.error || "Unable to process enquiry. Please call or WhatsApp us."
         );
         return;
       }
+      const finalUrl = data.whatsappUrl || fallbackWhatsappUrl;
       setSubmittedResult({
-        whatsappUrl: data.whatsappUrl,
+        whatsappUrl: finalUrl,
         webhookDelivered: Boolean(data.webhookDelivered),
         referenceId: data.referenceId,
       });
-      if (data.whatsappUrl) {
-        window.open(data.whatsappUrl, "_blank", "noopener,noreferrer");
+      if (popupWindow && !popupWindow.closed) {
+        popupWindow.location.href = finalUrl;
+      } else {
+        window.location.href = finalUrl;
       }
     } catch {
+      popupWindow?.close();
       setServerError(
         "Network error while sending. You can send your details directly on WhatsApp or call us."
       );

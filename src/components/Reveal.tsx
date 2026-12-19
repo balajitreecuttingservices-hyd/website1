@@ -10,7 +10,7 @@ interface RevealProps {
 }
 
 /**
- * Lightweight IntersectionObserver wrapper for subtle scroll-triggered reveals.
+ * Lightweight IntersectionObserver wrapper with mobile-safe fallback so content never stays hidden.
  */
 export function Reveal({
   children,
@@ -25,18 +25,38 @@ export function Reveal({
     const node = ref.current;
     if (!node) return;
 
+    const rect = node.getBoundingClientRect();
+    if (rect.top <= window.innerHeight + 120) {
+      setVisible(true);
+      return;
+    }
+
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
           setVisible(true);
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0, rootMargin: "100px 0px 100px 0px" }
     );
 
     observer.observe(node);
-    return () => observer.disconnect();
+
+    // Safety fallback so tall blocks on narrow mobile screens are never trapped invisible
+    const fallbackTimer = window.setTimeout(() => {
+      setVisible(true);
+    }, 900);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallbackTimer);
+    };
   }, []);
 
   const baseClass = variant === "fade" ? "reveal-fade" : "reveal-up";

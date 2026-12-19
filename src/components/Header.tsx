@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, MessageCircle, Phone, X } from "lucide-react";
+import { Menu, MessageCircle, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { BUSINESS_INFO } from "@/data/business";
 
@@ -46,14 +46,15 @@ export function Header() {
             : "bg-gradient-to-b from-[#14251B]/80 via-[#14251B]/45 to-transparent text-white"
         }`}
       >
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
           {/* Brand Logo */}
           <Link
             href="/"
-            className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]"
+            onClick={() => setMobileOpen(false)}
+            className="flex min-w-0 items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] sm:gap-3"
             aria-label="Balaji Tree Cutting Services Home"
           >
-            <div className="relative flex h-14 w-16 shrink-0 items-center justify-center rounded-lg bg-[#FFFFFF] p-1 shadow-sm ring-1 ring-[#14251B]/10">
+            <div className="relative flex h-12 w-14 shrink-0 items-center justify-center rounded-lg bg-[#FFFFFF] p-1 shadow-sm ring-1 ring-[#14251B]/10 sm:h-14 sm:w-16">
               <Image
                 src="/images/balaji-logo.png"
                 alt="Balaji Tree Cutting Services Logo"
@@ -63,16 +64,16 @@ export function Header() {
                 priority
               />
             </div>
-            <div className="flex flex-col">
+            <div className="flex min-w-0 flex-col">
               <span
-                className={`font-serif text-lg font-bold leading-tight tracking-tight sm:text-xl ${
+                className={`truncate font-serif text-base font-bold leading-tight tracking-tight sm:text-xl ${
                   solidHeader ? "text-[#14251B]" : "text-white"
                 }`}
               >
                 Balaji Tree Cutting Services
               </span>
               <span
-                className={`text-xs italic tracking-wide ${
+                className={`truncate text-[11px] italic tracking-wide sm:text-xs ${
                   solidHeader ? "text-[#315C3B]" : "text-[#D9A441]"
                 }`}
               >
@@ -118,16 +119,8 @@ export function Header() {
             </Link>
           </div>
 
-          {/* Mobile Controls: Prominent Call Button + Menu Toggle */}
-          <div className="flex items-center gap-2 lg:hidden">
-            <a
-              href={BUSINESS_INFO.phoneHref}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#D9A441] px-3 py-2 text-xs font-bold text-[#14251B] shadow-sm transition-colors hover:bg-[#C49132]"
-              aria-label="Call Balaji Tree Cutting Services"
-            >
-              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Call Now</span>
-            </a>
+          {/* Mobile Menu Toggle Only (Call button removed from mobile header) */}
+          <div className="flex shrink-0 items-center lg:hidden">
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
@@ -157,9 +150,10 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  onClick={() => setMobileOpen(false)}
                   className={`block rounded-md px-3 py-2.5 text-base font-medium transition-colors ${
                     active
-                      ? "bg-[#F5F3EC] text-[#14251B] font-semibold"
+                      ? "bg-[#F5F3EC] font-semibold text-[#14251B]"
                       : "text-[#202522] hover:bg-[#F5F3EC]"
                   }`}
                 >
@@ -172,6 +166,7 @@ export function Header() {
                 href={BUSINESS_INFO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
                 className="inline-flex items-center justify-center gap-2 rounded-md border border-[#315C3B] px-4 py-2.5 text-sm font-semibold text-[#315C3B] transition-colors hover:bg-[#315C3B] hover:text-white"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />

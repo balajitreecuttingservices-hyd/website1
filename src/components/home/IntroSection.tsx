@@ -17,7 +17,7 @@ export function IntroSection() {
           {/* Genuine Field Photograph Collage */}
           <div className="lg:col-span-6">
             <Reveal>
-              <div className="relative grid grid-cols-12 gap-4">
+              <div className="relative grid grid-cols-12 gap-3 sm:gap-4">
                 <div className="col-span-7 overflow-hidden rounded-xl shadow-md">
                   <div className="relative aspect-[3/4]">
                     <Image
@@ -29,7 +29,7 @@ export function IntroSection() {
                     />
                   </div>
                 </div>
-                <div className="col-span-5 flex flex-col justify-between gap-4 pt-8">
+                <div className="col-span-5 flex flex-col justify-between gap-3 pt-4 sm:gap-4 sm:pt-8">
                   <div className="overflow-hidden rounded-xl shadow-md">
                     <div className="relative aspect-[4/5]">
                       <Image
@@ -41,11 +41,11 @@ export function IntroSection() {
                       />
                     </div>
                   </div>
-                  <div className="rounded-xl bg-[#14251B] p-5 text-[#F5F3EC] shadow-md">
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D9A441]">
+                  <div className="rounded-xl bg-[#14251B] p-3 text-[#F5F3EC] shadow-md sm:p-5">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D9A441] sm:text-xs sm:tracking-[0.16em]">
                       Hyderabad Region
                     </p>
-                    <p className="mt-1.5 font-serif text-lg font-semibold leading-snug text-white">
+                    <p className="mt-1 font-serif text-sm font-semibold leading-snug text-white sm:mt-1.5 sm:text-lg">
                       Care for Trees... Care for Tomorrow...
                     </p>
                   </div>
